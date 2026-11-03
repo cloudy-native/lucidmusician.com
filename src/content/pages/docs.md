@@ -88,13 +88,15 @@ LucidHarmony's interface has four tabs: **Intuitive**, **Advanced**, **Harmonic 
 
 **Meter & Chord length** — Meter sets the time signature of the generated MIDI. Options: 4/4, 3/4, 2/4, 6/8, 12/8, 5/4, 7/8. Chord length is how many bars each chord on the tape lasts. Options: 1/8, 1/4, 1/2, 1, 2, 4, 8, 16. Shorter values for fast-moving progressions, longer values for ambient pads. Playback and MIDI drag include every chord at that length. Lengthening the chords makes a longer file; it does not drop chords to stay inside Bars.
 
-**Predictability** — Red dial controlling how familiar or surprising the progressions feel. Five levels: Very Familiar, Familiar, Balanced, Surprising, Very Surprising.
+**Predictability** — Red dial controlling how familiar or surprising the progressions feel. Five levels: Very Familiar, Familiar, Balanced, Surprising, Very Surprising. In Follow Me, Very Familiar to Balanced play the most likely chord for each note; Surprising and Very Surprising choose among likely chords.
 
 **Richness** — Red dial controlling chord extensions. Five levels: Simple, Some Color, Colorful, Rich, Very Rich. Higher levels bias 7ths, 9ths, and other extended chords. Two toggles, **7ths** and **9ths**, sit next to the dial. When Richness is above Simple, an unchecked family is not used. At Simple the toggles do nothing.
 
-**Bars** — How many bars a new Generate fills. Changing Bars, or the chord length, does not remove chords already on the tape.
+**Tip:** The models learned from music with a chord on every beat, where a held dominant often gains its seventh on the next beat. With longer chord lengths that can show up as V followed by V7 (for example A then A7 in D minor). For fewer of these, turn Richness down or uncheck **7ths**.
 
-**Infinite Mode** — Toggle (or Bars at 33) for continuous streaming. Generate still starts the stream; press play in the DAW to hear it.
+**Bars** — How many bars a new Generate fills. Changing Bars, or the chord length, does not remove chords already on the tape. Dimmed in Follow Me, which does not use it.
+
+**Infinite Mode** — Toggle (or Bars at 33) for continuous streaming. Generate still starts the stream; press play in the DAW to hear it. Create mode only (dimmed in Follow Me).
 
 ![Infinite mode](/images/ui-infinite.png)
 
@@ -150,7 +152,7 @@ Intuitive and Advanced share one voicing. Switching tabs does not change the sou
 
 ### Utility Controls
 
-**Clear tape** — Clears the chord tape. In Create, the tape is reseeded with your Start Chord when one is set. In Follow Me, it also clears the follow context so you can start a new phrase.
+**Clear tape** — Clears the chord tape. In Create, the tape is reseeded with your Start Chord when one is set. In Follow Me, it also clears the follow context so you can start a new phrase; the first note then uses your Start Chord when it is one of that chord's tones.
 
 **Chord Tape** — Generated chords appear here. Click to select, right-click to edit, drag to rearrange. On an empty track, Play auditions from LucidHarmony. After you drag MIDI out, Play uses the DAW region until you click the tape banner to toggle. See [Chord Tape Editing](#chord-tape-editing) and [After you drag MIDI onto a track](#after-you-drag-midi-onto-a-track).
 
@@ -405,6 +407,14 @@ After a successful drag, Play uses the **DAW region**. The tape banner **MIDI is
 Follow Me is a feature added in version 1.4 that listens to notes you play and appends chords to the tape that fit those pitches, using the current key, model, and start chord.
 
 Play a monophonic line; each note-on selects a chord using advanced, efficient prediction (no audio dropouts). The chord tape fills as you play. Live Follow output is chord tones only. While Follow Me is on, Generate reads **Listening...** and does not run, and **Drag MIDI** and **Drag Multi** are off. Switch back to Create to audition the tape with ornaments, or to drag the MIDI.
+
+Follow Me continues from the chords already on the tape, so switching from Create picks up where the progression left off. Click **Clear tape** to start a new phrase. Each chord is voice-led from the one before, so the Motion Rules and Spacing Rules apply while you play.
+
+From Very Familiar to Balanced Predictability, Follow Me plays the most likely chord for each note, so the same line gives the same chords. At Surprising and Very Surprising it chooses among likely chords, so a line can come out differently each time.
+
+When the note you play belongs to the key, Follow Me chooses a chord from the key or an applied chord such as V7/IV, not one borrowed from the parallel mode. In C major, a C or a G after G7 gets C major, not C minor. A note outside the key still gets a chord that contains it, so an E♭ in C major can bring C minor.
+
+**Which controls Follow Me uses** — Key, major/minor, Start Chord, AI model, Predictability, Richness, 7ths/9ths, and the voicing panel shape the chords you hear. Meter, Chord length, Ornaments, and Hold notes shape the tape when you switch back to Create to play or drag it. **Bars** and **Infinite** only set how much Create generates, so they are dimmed in Follow Me and come back when you select Create.
 
 ![Follow Me](/images/ui-follow-me.png)
 

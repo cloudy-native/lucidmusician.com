@@ -40,6 +40,21 @@ export const supportFaqs: FaqItem[] = [
       "Stay in Create (not Follow Me). Pick a model. Bars 4–32 is a finite progression; 33 is Infinite. Try C major, Bach, 8 bars. If Generate is highlighted, the chord tape is empty or settings changed since the last generation — click it again.",
   },
   {
+    question: "Follow Me picked a chord I didn't expect. Why?",
+    answer:
+      "Follow Me chooses among chords that contain the note you play, weighted by what the model expects after the chords already on the tape. A note in the key gets a chord from the key or an applied chord such as V7/IV; a note outside the key gets a chromatic chord that contains it. At Very Familiar to Balanced Predictability it plays the most likely chord for each note; Surprising and Very Surprising choose among likely chords, so set Balanced or lower for the most predictable results. Click Clear tape to start a new phrase from your Start Chord.",
+  },
+  {
+    question: "Why are Bars and Infinite greyed out?",
+    answer:
+      "You are in Follow Me. Bars and Infinite only set how much Create generates, so Follow Me dims them. Select Create to use them again. Meter, Chord length, and Ornaments stay active because they shape the tape when you play or drag it from Create.",
+  },
+  {
+    question: "Why does V go to V7 so often (for example A then A7)?",
+    answer:
+      "The models learned from music with a chord on every beat, where a held dominant often gains its seventh on the next beat. With longer chord lengths that shows up as V followed by V7. For fewer of these, turn Richness down or uncheck 7ths.",
+  },
+  {
     question: "Why don't I hear ornaments?",
     answer:
       "Ornaments defaults to 0% (none). Raise it on Intuitive or Advanced. On Advanced, only checked types are used: Suspension starts on; Passing, Neighbor, and Anticipation start off. The toggles do nothing while Ornaments is 0%. Create playback includes them. Follow Me live output is chord tones only — drag MIDI after you play to hear the ornaments. Keep tones is voice leading, not the ornament control. Hold notes only sustains a pitch that continues into the next chord.",

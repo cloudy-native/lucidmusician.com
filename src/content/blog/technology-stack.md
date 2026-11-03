@@ -21,7 +21,7 @@ This post is a living inventory of the technologies we use across the three laye
 
 ### Symbolic music + analysis
 
-- **music21** — corpus access, score parsing, and harmonic / Roman numeral analysis.
+- **music21** — score parsing and automatic Roman-numeral analysis for the Palestrina and Trecento corpora. Bach, Beethoven, Monteverdi, and Corelli are expert annotations (When-in-Rome RomanText, or DCML for Corelli), not music21 analyses.
   - https://www.music21.org/
 
 ### Machine learning
@@ -46,9 +46,9 @@ This post is a living inventory of the technologies we use across the three laye
 - **Roman numeral tokens** — functional harmony representation (e.g. `I`, `V6`, `ii°`, etc.).
   - https://en.wikipedia.org/wiki/Roman_numeral_analysis
 
-- **Quantized harmonic rhythm** — extracting chords on strong beats (e.g. quarter‑note grid) to suppress passing-tone “chatter”.
+- **Beat grid for automatic analysis** — the music21 extractor samples on a beat grid (default: every quarter note). The annotated corpora keep the analyst’s beat positions.
 
-- **Precomputed music-theory metadata** — packed JSON tables for chord tones, spelling, NCT, and voice-leading aids (computed offline, looked up at runtime).
+- **Precomputed music-theory metadata** — one packed JSON document (`roman_metadata_unified.json`) for chord tones, spelling, NCT, and voice-leading aids. Computed offline, looked up at runtime.
 
 ## Plugin (Real‑Time)
 
@@ -106,7 +106,7 @@ This post is a living inventory of the technologies we use across the three laye
 ### Interaction modes
 
 - **Generate / continue / alternatives** — sequence generation and exploration from the model + constraints.
-- **Follow mode (“Harmony Follows You”)** — live MIDI input drives harmony selection; pure compute in the domain library, host threading in the shell.
+- **Follow Me** — live monophonic MIDI picks chords onto the tape. Selection runs in the domain library; host threading stays in the shell. Live output is chord tones.
 - **Infinite / tape-style workflows** — ongoing generation and capture for improvisation and sketching.
 
 ### MIDI
@@ -125,7 +125,7 @@ This post is a living inventory of the technologies we use across the three laye
 
 ### Framework
 
-- **Astro** — static site generator. All pages are pre-rendered HTML at build time with zero client-side JavaScript by default.
+- **Astro** — static site generator. Pages are pre-rendered HTML. A few inline scripts run the nav, the homepage, and analytics.
   - https://astro.build/
 
 ### Styling

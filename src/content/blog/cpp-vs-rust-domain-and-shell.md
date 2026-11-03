@@ -68,7 +68,7 @@ For domain objects that *should* be owned by one place and passed as values or m
 
 Recent hard features in our world:
 
-**Follow mode (“harmony follows you”).**  
+**Follow Me.**  
 The pure selection problem is already non-trivial. The *product* problem is worse: settings must flow from parameters → engine → worker jobs → results → tape/sequence → UI, under live MIDI, without racing export or infinite mode. In C++, missing one call site (settings never applied) is a silent product bug. The compiler is happy. Users are not.
 
 **Mode soup.**  

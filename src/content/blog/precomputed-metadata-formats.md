@@ -51,218 +51,80 @@ In LucidHarmony’s hybrid architecture, the **plugin shell** (JUCE) still resol
 
 ---
 
-## Shared design choices across the formats
+## Shared design choices
 
-These formats share a few principles that matter a lot in practice:
+The document is built so a startup parse stays cheap:
 
-- **Versioning**
-  - `v` is a small integer that allows schema evolution.
-- **String interning**
-  - Repeated strings are stored once in arrays and referenced by index:
-    - `t`: token strings (normalized Roman tokens)
-    - `k`: key strings (for spelled-by-key tables)
-    - `s`: shared symbol strings (display strings)
-- **Array-packed records**
-  - Dense arrays like `[ti, rr, rb, pm]` avoid repeating JSON object keys thousands of times.
-- **Bitmasks where possible**
-  - Pitch-class sets fit naturally into a 12-bit integer mask.
+- **Versioning** — `v` is a small integer. The file the plugin loads is version 4.
+- **String interning** — tokens live once in `t`. Key names and display strings live once under `symbols` (`k`, `s`, `l`) and are referenced by index.
+- **Array-packed records** — a chord-tone row is `[ti, rr, rb, pm, inversion, scale_degree]`, not a repeated object.
+- **Bitmasks** — pitch-class sets are a 12-bit integer.
 
 These choices reduce asset size and parsing overhead without requiring a custom binary format.
 
 ---
 
-## Roman token normalization (important runtime contract)
+## One document, not four files
 
-Many systems normalize tokens by stripping suffixes after `_`:
+The plugin ships a single packed file, `roman_metadata_unified.json` (`v` 4). The Rust loader in `roman_metadata.rs` is the contract. Chord tones, reduction hints, tendency tones, and spelled symbols are sections of that document. They are not separate version-1 files.
 
-- Input token: `V65_1/4`
-- Normalized token: `V65`
-
-The packed tables should therefore use **normalized tokens** as their keys, so lookups are stable and deterministic.
-
----
-
-## Format 1: chord-tone “truth” (`RomanNotesTruth`)
-
-### Purpose
-
-This format is the authoritative mapping from a Roman token to:
-
-- chord **relative root** pitch class
-- chord **relative bass** pitch class
-- chord-tone **pitch class set** (relative to the key tonic)
-
-### Packed JSON shape
+Lookups use the Roman token string, then `token_aliases` when a token has an alias. Shipped model tokens are figures such as `V6` and `V65`. There is no duration suffix to strip.
 
 ```json
 {
-  "v": 1,
+  "v": 4,
   "t": ["I", "V7", "V65", "i"],
-  "M": [
-    [0, 0, 0, 145],
-    [1, 7, 7, 2341],
-    [2, 7, 11, 2341]
-  ],
-  "m": [
-    [3, 0, 0, 137]
-  ]
+  "token_aliases": {},
+  "key_aliases": {},
+  "M": { "core": [], "reduce": [], "tendencies": [] },
+  "m": { "core": [], "reduce": [], "tendencies": [] },
+  "symbols": { "k": [], "s": [], "l": [], "R": [] }
 }
 ```
 
-### Entry meaning
+`t` is the token list. `M` is major. `m` is minor.
 
-Each entry is:
+### Chord tones (`core`)
 
-`[ti, rr, rb, pm]`
+Each row is six numbers:
 
-- `ti`: token index into `t`
+`[ti, rr, rb, pm, inversion, scale_degree]`
+
+- `ti`: index into `t`
 - `rr`: relative root pitch class `0..11`
 - `rb`: relative bass pitch class `0..11`
-- `pm`: 12-bit pitch-class mask (bit `b` means rel pitch class `b` is present)
+- `pm`: 12-bit pitch-class mask (bit `b` means relative pitch class `b` is present)
+- `inversion`: inversion index
+- `scale_degree`: scale degree used by the voicer
 
-### Why the pitch-class mask is a win
+The mask is order-free and small. Root and bass membership, subset checks, and unions are integer tests.
 
-- **Order-free**: no ambiguity about ordering of pitch classes.
-- **Compact**: one integer vs an array.
-- **Fast invariants**:
-  - “mask contains root/bass”
-  - subset checks
-  - union/intersection operations
+### Reduction hints (`reduce`)
 
----
+Many Roman chords have more than four pitch classes. A row tells the voicer what to keep:
 
-## Format 2: spelled chord symbols by key (`RomanChordSymbolsByKey`)
+`[ti, guide_mask, essential_mask, omit_mask, priority]`
 
-### Purpose
+`priority` is relative pitch classes, highest first. The voicer keeps the bass from `core`, prefers essential and guide tones, fills by `priority`, and avoids the omit mask when it can.
 
-Return a high-quality **display chord symbol string** for a given:
+### Tendency tones (`tendencies`)
 
-- mode (major/minor)
-- key (e.g., `C`, `Eb`, `F#`)
-- Roman token
+`[ti, fromRel, toRel, strength, ...]`
 
-This is mainly for UI and export contexts where enharmonic spelling matters.
+After the token index, values come in triples: from pitch class, to pitch class, strength `1..255`. `fromRel` may be a suspension or approach tone, so it does not have to be in that token’s chord-tone mask.
 
-### Packed JSON shape
+### Symbols (`symbols`)
 
-```json
-{
-  "v": 1,
-  "t": ["I", "V65", "i"],
-  "k": ["C", "Db", "A"],
-  "s": ["C", "G7/B", "Am", "Ab"],
-  "R": [
-    [0, 0, 0, 0],
-    [0, 0, 1, 1],
-    [0, 1, 0, 3],
-    [1, 2, 2, 2]
-  ]
-}
-```
+Display names live beside the mode tables:
 
-### Record meaning
+- `k`: key names
+- `s`: short symbol strings
+- `l`: long symbol strings
+- `R`: records `[mode, key_index, token_index, symbol_index]`
 
-Each record is:
+`mode` is `0` for major and `1` for minor. A symbol record may point at a token that is borrowed from the other mode. That is normal chromatic use, not a broken table.
 
-`[mi, ki, ti, si]`
-
-- `mi`: mode index (`0` major, `1` minor)
-- `ki`: key index into `k`
-- `ti`: token index into `t`
-- `si`: symbol index into `s`
-
-Lookup returns `s[si]`.
-
-### Interesting nuance: real harmonic vocabularies are messy
-
-A “major-mode record” can legitimately reference a token that is only present in the minor “truth” format (and vice versa), due to borrowed/chromatic usage. That’s not a defect — just a reminder that “mode” is contextual, and consistency checks should reflect musical reality.
-
----
-
-## Format 3: chord-tone reduction hints (`RomanChordReduceHints`)
-
-### Purpose
-
-SATB-style voicing typically wants **≤ 4 pitch classes**, but many Roman chords contain more than four. This format provides compact, token-specific guidance for what to keep and what to drop.
-
-### Packed JSON shape
-
-```json
-{
-  "v": 1,
-  "t": ["V7"],
-  "M": [
-    [0, 2176, 2080, 4, [7, 11, 5, 2]]
-  ],
-  "m": [
-    [0, 2176, 2080, 4, [7, 11, 5, 2]]
-  ]
-}
-```
-
-### Entry meaning
-
-`[ti, g, e, o, p]`
-
-- `ti`: token index
-- `g`: guide-tone mask (12-bit)
-- `e`: essential-tone mask (12-bit)
-- `o`: omit mask (12-bit)
-- `p`: priority list of relative pitch classes (high priority first)
-
-### Runtime usage (typical)
-
-When a chord is too dense:
-
-- keep bass (from the truth format)
-- prefer tones in `e`/`g`
-- fill remaining voices by `p` order
-- avoid tones indicated by `o` when possible
-
-### Why this beats hard-coded heuristics
-
-- It localizes musical decisions to data.
-- Fixing a single chord class doesn’t require adding branching logic.
-- It aligns runtime voicing with whatever the offline theory engine considers “essential.”
-
----
-
-## Format 4: tendency tone resolutions (`RomanTendencyResolutions`)
-
-### Purpose
-
-Encode preferred resolutions for tendency tones (leading tone, chordal 7th, suspensions, etc.) so voice-leading can be biased toward smoother motion.
-
-### Packed JSON shape
-
-```json
-{
-  "v": 1,
-  "t": ["V7"],
-  "M": [
-    [0, [11, 0, 255], [5, 4, 204]]
-  ],
-  "m": [
-    [0, [11, 0, 255], [5, 4, 204]]
-  ]
-}
-```
-
-### Entry meaning
-
-`[ti, ...triples]`
-
-Each triple is:
-
-`[fromRelPc, toRelPc, strength_u8]`
-
-Where:
-
-- `strength_u8` is `1..255` (often interpreted as `strength = strength_u8 / 255.0`)
-
-### Subtle but important: `fromRelPc` may not be a chord tone
-
-Because this can encode suspensions/approach tones, `fromRelPc` is not guaranteed to appear in the chord-tone mask of the associated token. That’s musically useful: voice-leading often involves non-chord tones resolving into chord tones.
+The same mode objects also carry `function`, `intervals`, `classifiers`, and `fast_indices` (tokens grouped by function, and by 7th, 9th, and augmented-sixth families). Those indexes are what Richness and the extension toggles consult.
 
 ---
 
@@ -277,7 +139,7 @@ Because this can encode suspensions/approach tones, `fromRelPc` is not guarantee
 - **Maintainability**
   - Musical changes become data regeneration, not invasive code edits.
 - **Testability**
-  - Data is easy to validate: bounds, uniqueness, cross-format invariants, and golden fixtures.
+  - Data is easy to validate: bounds, uniqueness, cross-section invariants, and golden fixtures.
 
 ---
 
@@ -323,15 +185,16 @@ The most useful invariants are the ones runtime relies on:
 
 - `v` is supported
 - required top-level keys exist and have correct types
-- indices are in range (`ti`, `ki`, `si`)
-- token lists are unique and non-empty
-- records are unique per lookup key (e.g., `(mode, key, token)`)
-- masks are within `0..(2^12 - 1)`
+- indexes are in range (`ti`, key index, symbol index)
+- `t` is unique and non-empty
+- symbol records are unique per `(mode, key, token)`
+- pitch-class masks are within `0..(2^12 - 1)`
+- `core` rows have six fields and `reduce` rows have five
 
 It’s also important to treat musical nuance carefully:
 
-- a symbol lookup record’s `mode` does not necessarily imply the token exists in the chord-tone truth format in that same mode
-- tendency tone `fromRelPc` may be a suspension/approach tone rather than a chord tone
+- a symbol record’s mode does not mean that token’s chord tones were stored only under that mode
+- a tendency tone’s `fromRel` may be a suspension or approach tone rather than a chord tone
 
 Validation should enforce real runtime requirements without banning musically valid data.
 

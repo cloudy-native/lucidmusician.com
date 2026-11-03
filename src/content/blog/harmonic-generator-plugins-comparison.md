@@ -251,21 +251,21 @@ None of these plugins do what LucidHarmony does.
 
 Most chord generators work from presets, genre templates, or simple randomization within a scale. They give you chords that are *correct* — diatonic, in-key, structurally valid. But they don't give you chords that are *interesting* in the way a trained composer's ear would find interesting.
 
-LucidHarmony's approach is fundamentally different. We trained a **transformer** neural network on 3,700+ compositions from Bach, Palestrina, Monteverdi, Corelli, and Trecento-era composers — not on pop progressions or genre templates. The model learned *harmonic grammar* from centuries of practice: how tension builds and resolves, when a borrowed chord surprises without jarring, why a particular voice-leading choice feels inevitable in retrospect. Inference runs **locally** (ONNX) inside the plugin; you keep your sounds, your DAW, your workflow.
+LucidHarmony's approach is fundamentally different. We trained a **transformer** on **2,100+ pieces** by Bach, Beethoven, Palestrina, Monteverdi, Corelli, and Trecento-era composers — not on pop progressions or genre templates. Bach, Beethoven, Monteverdi, and Corelli use expert harmonic annotations. Palestrina and Trecento are analyzed automatically from the scores. The model learned *harmonic grammar*: how tension builds and resolves, and when a borrowed chord surprises without jarring. A separate voice-leading search then assigns the four pitches. Inference runs **locally** (ONNX) inside the plugin; you keep your sounds, your DAW, your workflow.
 
 What you get in practice:
 
 - **Generate / explore** — progressions, continuations, and alternatives with temperature-style control  
 - **Voice-led MIDI** — four-part realizations you can drag out (including multi-track export for orchestral sketching)  
-- **Follow mode** — play (e.g. a bass line) and get harmony back in real time  
+- **Follow Me** — play a monophonic line and the tape fills with fitting chords. Live output is chord tones. Switch back to Create to hear ornaments, or to drag the MIDI.
 - **Theory-aware tooling** — Roman context, optional non-chord-tone motion, precomputed metadata for reliable spelling  
 - **Formats that matter** — AU / VST3 / CLAP on the platforms we ship  
 
 Under the hood the product is a **hybrid**: JUCE for the editor and host shell; a Rust domain library for generation, metadata, and related engine work—so we can keep shipping while the brain improves. Details for the curious: [tech stack](/blog/technology-stack), [modeling pipeline](/blog/modeling-harmonies), [Rust migration](/blog/blog-hybrid-rust-migration), [C++ vs Rust](/blog/cpp-vs-rust-domain-and-shell).
 
-The result is a generator that aims for depth rather than dice rolls. You don't need to know theory to use it. Click Generate, drag the MIDI to your DAW, assign an instrument—or improvise with Follow mode under a pad or string library.
+The result is a generator that aims for depth rather than dice rolls. You don't need to know theory to use it. Click Generate, drag the MIDI to your DAW, assign an instrument—or improvise with Follow Me under a pad or string library.
 
-What we intentionally leave out: arpeggiators, audio analysis, genre presets, built-in instruments. Your DAW already does those things. We focused on deep harmonic intelligence from the masters, running in real time on your machine.
+What we intentionally leave out: arpeggiators, audio analysis, pop and EDM genre packs, and a built-in instrument. Factory presets are style starting points (Clean Baroque, Infinite Ambient, and the rest), not a genre library. Your DAW already supplies the sound. We focused on harmonic models from these corpora, running on your machine.
 
 [Get LucidHarmony](https://lucidmusician.gumroad.com/l/lucid-harmony) — check the product page for current pricing and promos.
 

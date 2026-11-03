@@ -33,76 +33,47 @@ The pipeline has four critical stages:
 | Current (v1.3+) | **Transformer** over Roman tokens | **ONNX** + ONNX Runtime |
 | Current architecture (v1.4 hybrid) | Same transformer assets | Domain logic (load model, generate, logits, metadata, MIDI events, follow compute) in **Rust**; JUCE for UI/shell/formats |
 
-This article keeps the extraction story (still valid), describes training and export as they work **now**, and treats the LSTM export path as historical context only.
+This article describes training and export as they work **now**, and treats the LSTM export path as historical context only.
 
 ## Stage 1: Chord Extraction
 
-The first challenge is converting raw scores into a format suitable for machine learning. Offline Python tooling processes MusicXML, MIDI, and Kern (and similar) sources spanning centuries of practice.
+The training set is **2,100+ pieces** across six composer models. Offline Python tooling turns those pieces into Roman-numeral sequences. There are two paths, and they are not the same kind of label.
 
-### The Extraction Process
+### Expert annotations
 
-The extraction pipeline uses the [`music21`](https://www.music21.org/music21docs/) library to parse scores and perform harmonic analysis:
+Bach, Beethoven, and Monteverdi come from When-in-Rome RomanText. Corelli comes from DCML harmony tables. A person labeled the chords. The extractor keeps those figures (`I`, `V6`, `viio6`) and can also emit phrase and beat markers (`<PHRASE_START>`, `<BEAT_3>`).
 
-#### 1. Parsing and Key Detection
+What each model is:
 
-```python
-score = converter.parse(str(path))
-k = score.analyze("key")
-```
+- **Bach** — chorales, plus a selection of the Well-Tempered Clavier
+- **Beethoven** — piano sonatas and string quartets
+- **Monteverdi** — madrigal books 3–5
+- **Corelli** — trio sonatas, Opp. 1, 3, and 4
 
-The system detects the key of each piece. Subsequent analysis is relative to that key so the model learns **functional** patterns that transpose across tonics.
+### Automatic analysis
 
-#### 2. Chordification
+Palestrina and Trecento are the music21 corpora. [`music21`](https://www.music21.org/music21docs/) parses the score, estimates a key, chordifies the texture, and samples on a beat grid (default: every quarter note). `romanNumeralFromChord` supplies the figure. Those labels are noisier, especially in modal music. This path is most of the piece count.
 
-```python
-chordified = score.chordify().flatten()
-```
+Inversions stay distinct (`V` and `V6`), so the token can carry bass position into the later voice-leading search. The stored token is the figure itself. Duration is not glued on as `V6_1.0`.
 
-Polyphonic scores become vertical “slices”—snapshots of notes sounding at each moment—turning counterpoint into a sequence of pitch collections.
+### What a sequence looks like
 
-#### 3. Harmonic Filtering: The Strong Beat Rule
-
-Early versions captured every vertical sonority, producing “dissonant chatter”—fleeting harmonies that are not structural.
-
-The **Strong Beat Rule** keeps harmonies on strong beats (e.g. quarter-note grid in 4/4) as anchors. Weak-beat sonorities are ignored and their duration merges into the previous strong-beat chord. That preserves rhythmic pacing while focusing on structural harmony.
-
-#### 4. Roman Numeral Tokenization
-
-```python
-rn = roman.romanNumeralFromChord(c, k)
-token = get_simplified_figure(rn)
-```
-
-Each chord becomes a standardized Roman numeral token. Simplification rules matter:
-
-- Complex figures like `V[#4]6` reduce toward stable forms such as `V6`
-- Quality markers are preserved where useful (`o`, `+`, …)
-- **Inversions are kept**: `I`, `I6`, `I64`
-
-**Why inversions matter:** by distinguishing `V` from `V6`, the model helps compose the **bass line**, not only chord roots.
-
-#### 5. Duration Encoding
-
-```python
-# Format: Figure_Duration
-# Example: "V6_1.0" (V6 lasting one quarter note)
-```
-
-The model learns both *what* follows *what* and the **harmonic rhythm**.
-
-### Output Format
+An annotated piece in the current extraction files:
 
 ```json
 {
   "metadata": {
-    "file": "palestrina_mass_01.xml",
-    "key": "D major"
+    "file": "001/analysis.txt",
+    "key": "G:major",
+    "composer": "bach"
   },
-  "chords": ["I_2.0", "V6_1.0", "I_1.0", "IV_2.0", "V_1.0", "I_2.0"]
+  "chords": ["<PHRASE_START>", "<BEAT_3>", "I", "<BEAT_2>", "IV6", "<BEAT_3>", "V6"]
 }
 ```
 
-These sequences become the training corpus. Offline tools also emit **precomputed music-theory metadata** (packed JSON) used at runtime for spelling, pitch-class sets, NCT, and related lookups—see [Precomputed Music-Theory Metadata](/blog/precomputed-metadata-formats).
+The models shipped in the plugin were trained on Roman figures plus a mode token. Their vocabularies contain `<MODE_MAJOR>`, `<MODE_MINOR>`, `<START>`, `<END>`, and `<PAD>`. They do not contain the phrase and beat markers in the newer extraction files, and they do not use a `Figure_Duration` suffix.
+
+Offline tools also emit **precomputed music-theory metadata** (one packed JSON document) used at runtime for spelling, pitch-class sets, NCT, and related lookups—see [Precomputed Music-Theory Metadata](/blog/precomputed-metadata-formats).
 
 ## Stage 2: Model Training
 
@@ -191,7 +162,7 @@ See [Shipping Continuously: Moving a JUCE Plugin's Brain to Rust](/blog/blog-hyb
 
 ### Voice leading (still essential)
 
-The model outputs abstract tokens like `V6_1.0`. A **beam-search** voicer optimizes four-part realizations with costs for parallels, leaps, missing common tones, etc. Inversions from the token still constrain the bass. This is structured search on purpose—not “the network does voice leading for free.”
+The model outputs abstract tokens like `V6`. A **beam-search** voicer optimizes four-part realizations with costs for parallels, leaps, missing common tones, and so on. Inversions from the token still constrain the bass. This is structured search on purpose. The network does not assign the four pitches.
 
 ### Performance goals
 
@@ -203,7 +174,7 @@ Exact millisecond budgets depend on context length, model size, and host buffer 
 
 ## The Complete Pipeline in Action
 
-1. **Extraction** — A `V6` in a chorale is analyzed in G major → token `V6_1.0`.  
+1. **Extraction** — A `V6` in an annotated chorale stays the token `V6`. Palestrina and Trecento reach the same kind of figure through automatic analysis.  
 2. **Training** — The transformer learns that such tokens participate in cadential and prolongational patterns across the corpus.  
 3. **Export** — Weights become an ONNX graph + vocab tables; theory facts become packed JSON metadata.  
 4. **Inference** — Domain code runs ONNX, samples the next token under temperature and constraints.  

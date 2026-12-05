@@ -5,6 +5,8 @@ description: "Latest updates and changelog for the LucidHarmony MIDI plugin."
 
 ## Unreleased
 
+- **AUv3** — LucidHarmony is now available as an AUv3 plugin on Mac. The installer adds the LucidHarmony app to Applications; open it once so your DAW can find the plugin.
+- **Licensing** — Your license key is remembered across launches again. The plugin could start Unlicensed even after you entered a valid key; the saved key is now loaded before the startup check, so entering it once is enough.
 - **Predictability** — The dial is the sampling temperature for Generate, Infinite, and MIDI top-up. Infinite and MIDI drag no longer use a hotter hidden scale.
 - **7ths and 9ths** — Above Simple, an unchecked family is left out. At Simple the toggles do nothing and the previous choice is kept.
 - **Undo** — 50 steps. Each step keeps voicing, ensemble, extensions, and ornaments, including after you reopen a project.

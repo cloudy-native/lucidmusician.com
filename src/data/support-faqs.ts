@@ -75,6 +75,11 @@ export const supportFaqs: FaqItem[] = [
       "Copy and paste the key directly from your Gumroad email to avoid typos, ensure there are no extra spaces, verify your internet connection for the first validation, and wait a few minutes if you purchased recently. Contact support with your Gumroad order number if the issue persists.",
   },
   {
+    question: "I entered my license key, but the plugin says Unlicensed after restarting.",
+    answer:
+      "This was a startup ordering bug fixed in the next update. Your key is now loaded before the license check runs, so entering it once is enough. If the About tab still shows Unlicensed, re-enter the key and restart the plugin once; if it returns, contact support with your Gumroad order number.",
+  },
+  {
     question: "macOS says LucidHarmony can't be opened because Apple cannot check it. What do I do?",
     answer:
       "This is Gatekeeper blocking the plugin. Go to System Settings → Privacy & Security → General, look for a message about LucidHarmony being blocked, click Allow Anyway, then rescan plugins in your DAW. Official releases are code-signed and notarized.",

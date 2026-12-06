@@ -10,6 +10,11 @@ export const supportFaqs: FaqItem[] = [
       "Verify the plugin is installed in the correct folder for your format (AU, VST3, or CLAP), then rescan plugins in your DAW. On macOS, check System Settings → Privacy & Security if Gatekeeper blocked the plugin. On Windows, confirm your DAW's VST3/CLAP scan path includes the install directory and try rescanning.",
   },
   {
+    question: "Why is the LucidHarmony download so large (about 200 MB)?",
+    answer:
+      "The trained models that generate your chord progressions are built into the plugin, so nothing extra is downloaded after you install. Each plugin format (AU, VST3, CLAP) is a separate file that carries its own copy of the models, so the download holds them once per format. This is the same on macOS, Windows, and Linux, for x64 and ARM64 builds. On macOS you can untick formats you don't use in the installer to save disk space; the download size stays the same.",
+  },
+  {
     question: "Why is LucidHarmony silent / producing no sound?",
     answer:
       "LucidHarmony is a MIDI effect — it generates MIDI, not audio. Route its output to a software instrument track, verify the instrument is armed and not muted, click Generate to create a progression, then press play in your DAW.",

@@ -80,6 +80,11 @@ export const supportFaqs: FaqItem[] = [
       "This was a startup ordering bug fixed in the next update. Your key is now loaded before the license check runs, so entering it once is enough. If the About tab still shows Unlicensed, re-enter the key and restart the plugin once; if it returns, contact support with your Gumroad order number.",
   },
   {
+    question: "The About tab stays on \"Status: Validating...\" and I can't press Validate.",
+    answer:
+      "The license server did not answer in time. Check your internet connection, then wait up to 30 seconds. The status changes to an error with \"Timed out contacting the license server\", and the Validate button becomes available again. Press Validate to try once more. If the status still does not change, contact support with your Gumroad order number.",
+  },
+  {
     question: "macOS says LucidHarmony can't be opened because Apple cannot check it. What do I do?",
     answer:
       "This is Gatekeeper blocking the plugin. Go to System Settings → Privacy & Security → General, look for a message about LucidHarmony being blocked, click Allow Anyway, then rescan plugins in your DAW. Official releases are code-signed and notarized.",

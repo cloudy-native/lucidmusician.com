@@ -47,7 +47,7 @@ Then start to generate sequences with longer chords that let lush pads play out.
 
 ### Platform Availability
 
-Available for **Mac** (Apple Silicon, macOS 13.3+; Intel remains on v1.2.x), **Windows** (x64, installer or ZIP), and **Linux** (64-bit). Formats: **AU, AUv3, VST3, and CLAP**. AUv3 installs the LucidHarmony app to Applications; open it once so your DAW can find the plugin.
+Available for **Mac** (Apple Silicon, macOS 13.3+; Intel remains on v1.2.x), **Windows** (x64, installer or ZIP), and **Linux** (64-bit). Formats: **AU, VST3, and CLAP**.
 
 ### Tested DAWs
 
@@ -162,7 +162,7 @@ Intuitive and Advanced share one voicing. Switching tabs does not change the sou
 
 ### System Requirements
 
-**macOS** requires **13.3** or later and **Apple Silicon**. Intel Mac users stay on **v1.2.x**. Formats: AU, AUv3, VST3, CLAP.
+**macOS** requires **13.3** or later and **Apple Silicon**. Intel Mac users stay on **v1.2.x**. Formats: AU, VST3, CLAP.
 
 **Windows** requires Windows 10 or later (64-bit) with a VST3- or CLAP-compatible DAW.
 
@@ -180,7 +180,6 @@ Visit [lucidmusician.com](https://lucidmusician.com) and click the Gumroad link 
 2. Run the installer — double-click the downloaded package
 3. Follow the installation wizard — plugins install automatically to:
    - AU: `/Library/Audio/Plug-Ins/Components/`
-   - AUv3: `/Applications/LucidHarmony.app` (open it once; it registers the plugin with macOS)
    - VST3: `/Library/Audio/Plug-Ins/VST3/`
    - CLAP: `/Library/Audio/Plug-Ins/CLAP/`
 4. Rescan plugins in your DAW:

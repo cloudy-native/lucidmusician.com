@@ -30,7 +30,7 @@ When contacting support, please include:
 ### Plugin Doesn't Appear in DAW
 
 **macOS:**
-1. Verify installation location: `~/Library/Audio/Plug-Ins/Components/` (AU), `/Applications/LucidHarmony.app` (AUv3, open it once to register) or `~/Library/Audio/Plug-Ins/VST3/` (VST3) or `~/Library/Audio/Plug-Ins/CLAP/` (CLAP)
+1. Verify installation location: `~/Library/Audio/Plug-Ins/Components/` (AU) or `~/Library/Audio/Plug-Ins/VST3/` (VST3) or `~/Library/Audio/Plug-Ins/CLAP/` (CLAP)
 2. Rescan plugins in your DAW:
    - **Logic Pro**: Preferences → Plug-in Manager → Reset & Rescan
    - **Ableton Live**: Preferences → Plug-ins → Rescan
@@ -226,7 +226,7 @@ LucidHarmony uses a simple, hassle-free licensing system through Gumroad. The fu
 
 | Platform | Minimum OS | Architectures | Plugin Formats |
 |----------|-----------|---------------|----------------|
-| **macOS** | 13.3 | Apple Silicon (Intel stays on v1.2.x) | AU, AUv3, VST3, CLAP |
+| **macOS** | 13.3 | Apple Silicon (Intel stays on v1.2.x) | AU, VST3, CLAP |
 | **Windows** | 10 (64-bit) | x64 | VST3, CLAP |
 | **Linux** | 64-bit | x64 / ARM64 | VST3, CLAP |
 

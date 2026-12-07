@@ -20,7 +20,7 @@ _Follow Me, ensembles, and a smarter Harmonic Explorer_
 - **Licensing** — Your key is remembered across launches, and a license check that gets no answer now times out after 30 seconds instead of sticking on "Validating...".
 - **Fixes** — Empty-track playback no longer muted by the host, no double play after a MIDI drag, minor-key start chord restores correctly, project saves no longer keep a stale sequence, tape highlights clear after delete or replace, and longer chords no longer drop the rest of the tape.
 
-macOS 1.4.0 is **Apple Silicon**, **macOS 13.3+**, formats **AU, VST3, and CLAP**. Intel Macs stay on 1.2.x.
+1.4.0 is available for **macOS** (Apple Silicon, macOS 13.3+), **Windows** (64-bit, Windows 10 or later), and **Linux** (64-bit). Formats are **AU** (macOS only), **VST3**, and **CLAP**. Intel Macs stay on 1.2.x.
 
 ## 1.3.0: June 19, 2026
 

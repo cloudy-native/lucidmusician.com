@@ -107,7 +107,8 @@
         "MIDI drag into any DAW",
         "On-device AI, no cloud, your music stays local",
         "Factory presets plus your own",
-        "Lifetime updates included"
+        "Lifetime updates included",
+        "Royalty-free output"
       ],
       "price": "$10 · One-time purchase",
       "comparisons": [
@@ -136,6 +137,10 @@
       {
         "q": "How does licensing work?",
         "a": "Buy on Gumroad, enter the key in the About tab. Multiple computers, offline use after first validation. Unlicensed use shows a reminder without blocking features."
+      },
+      {
+        "q": "Can I use the music commercially?",
+        "a": "Yes. Output is royalty-free: everything LucidHarmony generates is yours to use in any project, with no credit, fees, or restrictions. Updates are free for life."
       },
       {
         "q": "What if it is not for me?",

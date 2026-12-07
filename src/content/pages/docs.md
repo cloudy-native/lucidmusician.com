@@ -166,7 +166,7 @@ Intuitive and Advanced share one voicing. Switching tabs does not change the sou
 
 **Windows** requires Windows 10 or later (64-bit) with a VST3- or CLAP-compatible DAW.
 
-**Linux** requires a 64-bit distribution with Intel or AMD processor and a VST3- or CLAP-compatible DAW.
+**Linux** requires a 64-bit distribution (x86_64 or ARM64) and a VST3- or CLAP-compatible DAW.
 
 ### Download
 
@@ -224,6 +224,10 @@ Visit [lucidmusician.com](https://lucidmusician.com) and click the Gumroad link 
 ### Licensing
 
 LucidHarmony uses a simple, hassle-free licensing system. The full price is $20 (currently 50% off at $10) with a 30-day money-back guarantee. You'll get your license key when you download — just enter it in the plugin interface. **If you don't enter a license key, the plugin will show a friendly nag, but we will never block or disable any features or functionality.** You can install as many times as you like without restriction.
+
+**Free updates for life.** Every update is included with your purchase. New versions appear in your Gumroad library, and the [release notes](/release-notes) say what changed.
+
+**Royalty-free output.** Everything LucidHarmony generates is yours to use in any project, commercial or not, with no credit, fees, or restrictions.
 
 Works offline once installed. The plugin may check the license when it starts; that never blocks features.
 
@@ -746,6 +750,7 @@ Right-click any chord to open the editing context menu:
 - **Insert After** — Opens the Harmonic Explorer to insert a new chord after this position.
 - **Delete** — Removes this chord from the progression. Selection moves to the chord on the left so you can delete several in a row. The first chord cannot be deleted.
 - **Duplicate** — Inserts a copy of this chord immediately after it.
+- **Regenerate from here** — Keeps the chords up to this one and generates a fresh continuation after it.
 
 ### Drag to Rearrange
 

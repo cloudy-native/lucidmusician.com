@@ -3,7 +3,7 @@ title: "Release Notes"
 description: "Latest updates and changelog for the LucidHarmony MIDI plugin."
 ---
 
-## 1.4.0
+## 1.4.0: January 10, 2027
 
 _Follow Me, ensembles, and a smarter Harmonic Explorer_
 

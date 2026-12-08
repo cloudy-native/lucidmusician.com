@@ -72,7 +72,7 @@ export const supportFaqs: FaqItem[] = [
   {
     question: "How does LucidHarmony licensing work?",
     answer:
-      "Purchase through Gumroad ($10 during the current 50% off promotion, regular price $20). Enter your license key in the About tab. The plugin works offline, installs on multiple computers, and unlicensed use shows a friendly reminder without blocking features. A license check may run at startup; it never disables the plugin.",
+      "Purchase through Gumroad ($10 during the current 50% off promotion, regular price $20). Enter your license key in the About tab. The plugin works offline, installs on multiple computers, and unlicensed use shows a friendly reminder without blocking features. A license check may run at startup; it never disables the plugin. If the plugin cannot reach the license server for more than 30 days, the About tab shows a license error until it can; every feature keeps working.",
   },
   {
     question: "My license key isn't being accepted. What should I do?",
@@ -82,7 +82,7 @@ export const supportFaqs: FaqItem[] = [
   {
     question: "I entered my license key, but the plugin says Unlicensed after restarting.",
     answer:
-      "This was a startup ordering bug fixed in the next update. Your key is now loaded before the license check runs, so entering it once is enough. If the About tab still shows Unlicensed, re-enter the key and restart the plugin once; if it returns, contact support with your Gumroad order number.",
+      "This was a startup ordering bug, fixed in LucidHarmony 1.4.0. Your key is now loaded before the license check runs, so entering it once is enough. If the About tab still shows Unlicensed, re-enter the key and restart the plugin once; if it returns, contact support with your Gumroad order number.",
   },
   {
     question: "The About tab stays on \"Status: Validating...\" and I can't press Validate.",

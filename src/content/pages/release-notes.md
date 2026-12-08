@@ -3,7 +3,27 @@ title: "Release Notes"
 description: "Latest updates and changelog for the LucidHarmony MIDI plugin."
 ---
 
+## 1.4.0: January 10, 2027
+
+_Follow Me, ensembles, and a smarter Harmonic Explorer_
+
+- **Follow Me** — Play a line on your MIDI keyboard and LucidHarmony answers with voice-led four-part chords, written to the tape as you play.
+- **Ensembles** — Choir, string quartet, brass, pad stack, boys choir, women's choir, or woodwind quartet. Multi-track MIDI is named to match.
+- **Harmonic Explorer** — Next chords are laid out around the circle of fifths. Hover to hear, click to add, replace, or insert.
+- **Intuitive and Advanced views** — Intuitive gives you a few dials. Advanced is the full set of controls.
+- **Presets** — Factory and your own presets save style (model, voicing, richness, Infinite) and leave your key, note length, and start chord alone.
+- **Infinite mode** — Keeps adding chords while you play.
+- **Predictability** — One dial now behaves the same in Generate, Infinite, and MIDI drag.
+- **More musical chords** — Fewer stray chords borrowed from the parallel key, and more varied voicing when a chord returns.
+- **Undo** — 50 steps, saved with your project.
+- **MIDI drag** — After you drag MIDI onto a track, Play uses that DAW region. Click the tape banner to audition LucidHarmony again.
+- **Licensing** — Your key is remembered across launches, and a license check that gets no answer now times out after 30 seconds instead of sticking on "Validating...".
+- **Fixes** — Empty-track playback no longer muted by the host, no double play after a MIDI drag, minor-key start chord restores correctly, project saves no longer keep a stale sequence, tape highlights clear after delete or replace, and longer chords no longer drop the rest of the tape.
+
+1.4.0 is available for **macOS** (Apple Silicon, macOS 13.3+), **Windows** (64-bit, Windows 10 or later), and **Linux** (64-bit). Formats are **AU** (macOS only), **VST3**, and **CLAP**. Intel Macs stay on 1.2.x.
+
 ## 1.3.0: June 19, 2026
+
 
 _Complete rewrite of the AI training and inference & a new non-chord tones feature_
 

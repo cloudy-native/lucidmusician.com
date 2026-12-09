@@ -156,6 +156,15 @@ Intuitive and Advanced share one voicing. Switching tabs does not change the sou
 
 **Chord Tape** — Generated chords appear here. Click to select, right-click to edit, drag to rearrange. On an empty track, Play auditions from LucidHarmony. After you drag MIDI out, Play uses the DAW region until you click the tape banner to toggle. See [Chord Tape Editing](#chord-tape-editing) and [After you drag MIDI onto a track](#after-you-drag-midi-onto-a-track).
 
+### Window size
+
+LucidHarmony scales its whole window, so it fits on small or low-resolution screens without hiding any controls.
+
+- **Drag the bottom-right corner** to make the window bigger or smaller. It keeps its shape, from 60% to 200%.
+- **Use the UI size button** (it shows the current size, e.g. `100%`) at the top right, next to the **i** button. Pick 75%, 90%, 100%, 125% or 150%. This is the way to go if your DAW doesn't let you drag the plugin window size.
+- If your screen is too small for the saved size (for example a 1080p laptop with Windows display scaling at 125%), the window opens smaller so it fits.
+- The size you pick is remembered on this computer for every project. It is not saved in presets or in your DAW project.
+
 ---
 
 ## Installation

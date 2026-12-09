@@ -15,10 +15,20 @@ _Follow Me, ensembles, and a smarter Harmonic Explorer_
 - **Infinite mode** — Keeps adding chords while you play.
 - **Predictability** — One dial now behaves the same in Generate, Infinite, and MIDI drag.
 - **More musical chords** — Fewer stray chords borrowed from the parallel key, and more varied voicing when a chord returns.
+- **Resizable window** — Drag the bottom-right corner, or choose 75%–150% from the new UI size button at the top right. The window opens smaller if it would not fit your screen, so the bottom of the plugin is no longer cut off on small laptop screens (for example in Reaper on Windows at 125% scaling). Your size is remembered on this computer.
 - **Undo** — 50 steps, saved with your project.
 - **MIDI drag** — After you drag MIDI onto a track, Play uses that DAW region. Click the tape banner to audition LucidHarmony again.
-- **Licensing** — Your key is remembered across launches, and a license check that gets no answer now times out after 30 seconds instead of sticking on "Validating...".
-- **Fixes** — Empty-track playback no longer muted by the host, no double play after a MIDI drag, minor-key start chord restores correctly, project saves no longer keep a stale sequence, tape highlights clear after delete or replace, and longer chords no longer drop the rest of the tape.
+
+### Bug miners, hard at the coalface
+
+- Your license key would get forgotten between launches. Fixed.
+- A license check that got no answer would sit on "Validating..." forever. It now gives up after 30 seconds.
+- Playback on an empty track was sometimes muted by the host. Fixed.
+- Dragging MIDI to a track could make both the DAW and LucidHarmony play at once. Fixed.
+- The start chord in minor keys came back wrong after reloading. Fixed.
+- Saving a project could keep a stale sequence. Fixed.
+- Tape highlights stuck around after deleting or replacing a chord. Fixed.
+- A longer chord could swallow the rest of the tape. Fixed.
 
 1.4.0 is available for **macOS** (Apple Silicon, macOS 13.3+), **Windows** (64-bit, Windows 10 or later), and **Linux** (64-bit). Formats are **AU** (macOS only), **VST3**, and **CLAP**. Intel Macs stay on 1.2.x.
 

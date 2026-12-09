@@ -90,6 +90,11 @@ export const supportFaqs: FaqItem[] = [
       "The license server did not answer in time. Check your internet connection, then wait up to 30 seconds. The status changes to an error with \"Timed out contacting the license server\", and the Validate button becomes available again. Press Validate to try once more. If the status still does not change, contact support with your Gumroad order number.",
   },
   {
+    question: "The bottom of the LucidHarmony window is cut off. How do I make it fit?",
+    answer:
+      "Click the UI size button at the top right of the plugin (it shows a percentage, like 100%) and pick a smaller size, or drag the bottom-right corner of the window. LucidHarmony remembers the size on this computer. From 1.4 it also opens smaller by itself when the saved size would not fit your screen.",
+  },
+  {
     question: "macOS says LucidHarmony can't be opened because Apple cannot check it. What do I do?",
     answer:
       "This is Gatekeeper blocking the plugin. Go to System Settings → Privacy & Security → General, look for a message about LucidHarmony being blocked, click Allow Anyway, then rescan plugins in your DAW. Official releases are code-signed and notarized.",

@@ -88,7 +88,7 @@ LucidHarmony's interface has four tabs: **Intuitive**, **Advanced**, **Harmonic 
 
 **Meter & Chord length** — Meter sets the time signature of the generated MIDI. Options: 4/4, 3/4, 2/4, 6/8, 12/8, 5/4, 7/8. Chord length is how many bars each chord on the tape lasts. Options: 1/8, 1/4, 1/2, 1, 2, 4, 8, 16. Shorter values for fast-moving progressions, longer values for ambient pads. Playback and MIDI drag include every chord at that length. Lengthening the chords makes a longer file; it does not drop chords to stay inside Bars.
 
-**Predictability** — Red dial controlling how familiar or surprising the progressions feel. Five levels: Very Familiar, Familiar, Balanced, Surprising, Very Surprising. In Follow Me, Very Familiar to Balanced play the most likely chord for each note; Surprising and Very Surprising choose among likely chords.
+**Predictability** — Red dial controlling how familiar or surprising the progressions feel. Five levels: Very Familiar, Familiar, Balanced, Surprising, Very Surprising. In Follow Me, only Very Familiar plays the same chords for the same line; every higher setting chooses among likely chords.
 
 **Richness** — Red dial controlling chord extensions. Five levels: Simple, Some Color, Colorful, Rich, Very Rich. Higher levels bias 7ths, 9ths, and other extended chords. Two toggles, **7ths** and **9ths**, sit next to the dial. When Richness is above Simple, an unchecked family is not used. At Simple the toggles do nothing.
 
@@ -423,7 +423,7 @@ Play a monophonic line; each note-on selects a chord using advanced, efficient p
 
 Follow Me continues from the chords already on the tape, so switching from Create picks up where the progression left off. Click **Clear tape** to start a new phrase. Each chord is voice-led from the one before, so the Motion Rules and Spacing Rules apply while you play.
 
-From Very Familiar to Balanced Predictability, Follow Me plays the most likely chord for each note, so the same line gives the same chords. At Surprising and Very Surprising it chooses among likely chords, so a line can come out differently each time.
+At Very Familiar Predictability, Follow Me plays the most likely chord for each note, so the same line gives the same chords. Every higher setting, including the default Balanced, chooses among likely chords, so a line can come out differently each time. The higher the setting, the more it varies.
 
 When the note you play belongs to the key, Follow Me chooses a chord from the key or an applied chord such as V7/IV, not one borrowed from the parallel mode. In C major, a C or a G after G7 gets C major, not C minor. A note outside the key still gets a chord that contains it, so an E♭ in C major can bring C minor.
 

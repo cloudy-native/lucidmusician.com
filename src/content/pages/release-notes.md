@@ -25,6 +25,7 @@ _Follow Me, ensembles, and a smarter Harmonic Explorer_
 - A license check that got no answer would sit on "Validating..." forever. It now gives up after 30 seconds.
 - Playback on an empty track was sometimes muted by the host. Fixed.
 - Dragging MIDI to a track could make both the DAW and LucidHarmony play at once. Fixed.
+- In Infinite mode, a MIDI drag of a short tape added extra chords until it had 100. A drag now exports only what is on the tape. Fixed.
 - The start chord in minor keys came back wrong after reloading. Fixed.
 - Saving a project could keep a stale sequence. Fixed.
 - Tape highlights stuck around after deleting or replacing a chord. Fixed.

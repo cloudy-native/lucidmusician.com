@@ -52,7 +52,7 @@ export const supportFaqs: FaqItem[] = [
   {
     question: "Why are Bars and Infinite greyed out?",
     answer:
-      "You are in Follow Me. Bars and Infinite only set how much Create generates, so Follow Me dims them. Select Create to use them again. Meter, Chord length, and Ornaments stay active because they shape the tape when you play or drag it from Create.",
+      "You are in Follow Me. Bars and Infinite only set how much Create generates, so Follow Me dims them. Select Create to use them again. Meter, Chord length, and Ornaments stay active because they shape the tape when you drag it, or play it back in Create.",
   },
   {
     question: "Why does V go to V7 so often (for example A then A7)?",

@@ -47,7 +47,7 @@ export const supportFaqs: FaqItem[] = [
   {
     question: "Follow Me picked a chord I didn't expect. Why?",
     answer:
-      "Follow Me chooses among chords that contain the note you play, weighted by what the model expects after the chords already on the tape. A note in the key gets a chord from the key or an applied chord such as V7/IV; a note outside the key gets a chromatic chord that contains it. At Very Familiar Predictability it plays the most likely chord for each note; every higher setting chooses among likely chords, so set Very Familiar if you want the same chords every time. Click Clear tape to start a new phrase from your Start Chord.",
+      "Follow Me chooses among chords that contain the note you play, weighted by what the model expects after the chords already on the tape. A note in the key gets a chord from the key or an applied chord such as V7/IV; a note outside the key gets a chromatic chord that contains it. At Very Familiar Predictability it plays the most likely chord for each note; every higher setting chooses among likely chords, so set Very Familiar if you want the same chords every time. Unlike Create, Follow Me does not steer away from chords you have already heard, so the tonic can come back as often as the model calls for it. Click Clear tape to start a new phrase from your Start Chord.",
   },
   {
     question: "Why are Bars and Infinite greyed out?",

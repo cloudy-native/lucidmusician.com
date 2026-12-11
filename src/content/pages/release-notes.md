@@ -7,7 +7,7 @@ description: "Latest updates and changelog for the LucidHarmony MIDI plugin."
 
 _Follow Me, ensembles, and a smarter Harmonic Explorer_
 
-- **Follow Me** — Play a line on your MIDI keyboard and LucidHarmony answers with voice-led four-part chords, written to the tape as you play.
+- **Follow Me** — Play a line on your MIDI keyboard and LucidHarmony answers with voice-led four-part chords, written to the tape as you play. Unlike Create, it does not steer away from chords already heard, so your line can come home to the tonic.
 - **Ensembles** — Choir, string quartet, brass, pad stack, boys choir, women's choir, or woodwind quartet. Multi-track MIDI is named to match.
 - **Harmonic Explorer** — Next chords are laid out around the circle of fifths. Hover to hear, click to add, replace, or insert.
 - **Intuitive and Advanced views** — Intuitive gives you a few dials. Advanced is the full set of controls.

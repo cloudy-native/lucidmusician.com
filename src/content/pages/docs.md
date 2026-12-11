@@ -425,6 +425,8 @@ Follow Me continues from the chords already on the tape, so switching from Creat
 
 From Very Familiar to Balanced Predictability, Follow Me plays the most likely chord for each note, so the same line gives the same chords. At Surprising and Very Surprising it chooses among likely chords, so a line can come out differently each time.
 
+Create avoids repeating chords so its progressions keep moving. Follow Me does not: your line sets the direction, so it can return to a chord, such as the tonic, as often as the model calls for it. Playing the same note again can still bring a different chord.
+
 When the note you play belongs to the key, Follow Me chooses a chord from the key or an applied chord such as V7/IV, not one borrowed from the parallel mode. In C major, a C or a G after G7 gets C major, not C minor. A note outside the key still gets a chord that contains it, so an E♭ in C major can bring C minor.
 
 **Which controls Follow Me uses** — Key, major/minor, Start Chord, AI model, Predictability, Richness, 7ths/9ths, and the voicing panel shape the chords you hear. Meter, Chord length, Ornaments, and Hold notes shape the tape when you drag it, or play it back in Create. **Bars** and **Infinite** only set how much Create generates, so they are dimmed in Follow Me and come back when you select Create.

@@ -66,6 +66,14 @@ If macOS shows "LucidHarmony can't be opened because Apple cannot check it for m
 
 ---
 
+## Window Size Issues
+
+### The Bottom of the Window Is Cut Off
+
+Click the **UI size** button at the top right of the plugin (it shows a percentage, like `100%`) and pick a smaller size, or drag the bottom-right corner of the window. LucidHarmony remembers the size on this computer. From 1.4 it also opens smaller by itself when the saved size would not fit your screen.
+
+---
+
 ## Audio and MIDI Issues
 
 ### No Sound / Silent Output

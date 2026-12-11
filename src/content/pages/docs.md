@@ -108,9 +108,9 @@ LucidHarmony's interface has four tabs: **Intuitive**, **Advanced**, **Harmonic 
 
 ### MIDI Export
 
-**Drag MIDI** — Drag this to export every chord on the tape, all four voices on a single MIDI track. Each chord lasts the current chord length. Useful for choir, pad, or piano sounds. Disabled in Follow Me.
+**Drag MIDI** — Drag this to export every chord on the tape, all four voices on a single MIDI track. Each chord lasts the current chord length. Useful for choir, pad, or piano sounds. In Follow Me it exports the chords you have captured.
 
-**Drag Multi** — Drag this to export each voice on a separate MIDI track. Same chords and lengths as Drag MIDI. Useful when each part gets its own instrument. Disabled in Follow Me.
+**Drag Multi** — Drag this to export each voice on a separate MIDI track. Same chords and lengths as Drag MIDI. Useful when each part gets its own instrument.
 
 **MIDI Metadata:** Exported MIDI files include chord symbol text markers (MIDI meta event type 6) and cue points (type 7) at each chord change. These appear as markers in DAWs that support MIDI meta events, making it easy to see chord names in your arrangement.
 
@@ -155,6 +155,15 @@ Intuitive and Advanced share one voicing. Switching tabs does not change the sou
 **Clear tape** — Clears the chord tape. In Create, the tape is reseeded with your Start Chord when one is set. In Follow Me, it also clears the follow context so you can start a new phrase; the first note then uses your Start Chord when it is one of that chord's tones.
 
 **Chord Tape** — Generated chords appear here. Click to select, right-click to edit, drag to rearrange. On an empty track, Play auditions from LucidHarmony. After you drag MIDI out, Play uses the DAW region until you click the tape banner to toggle. See [Chord Tape Editing](#chord-tape-editing) and [After you drag MIDI onto a track](#after-you-drag-midi-onto-a-track).
+
+### Window size
+
+LucidHarmony scales its whole window, so it fits on small or low-resolution screens without hiding any controls.
+
+- **Drag the bottom-right corner** to make the window bigger or smaller. It keeps its shape, from 60% to 200%.
+- **Use the UI size button** (it shows the current size, e.g. `100%`) at the top right, next to the **i** button. Pick 75%, 90%, 100%, 125% or 150%. This is the way to go if your DAW doesn't let you drag the plugin window size.
+- If your screen is too small for the saved size (for example a 1080p laptop with Windows display scaling at 125%), the window opens smaller so it fits.
+- The size you pick is remembered on this computer for every project. It is not saved in presets or in your DAW project.
 
 ---
 
@@ -410,7 +419,7 @@ After a successful drag, Play uses the **DAW region**. The tape banner **MIDI is
 
 Follow Me is a feature added in version 1.4 that listens to notes you play and appends chords to the tape that fit those pitches, using the current key, model, and start chord.
 
-Play a monophonic line; each note-on selects a chord using advanced, efficient prediction (no audio dropouts). The chord tape fills as you play. Live Follow output is chord tones only. While Follow Me is on, Generate reads **Listening...** and does not run, and **Drag MIDI** and **Drag Multi** are off. Switch back to Create to audition the tape with ornaments, or to drag the MIDI.
+Play a monophonic line; each note-on selects a chord using advanced, efficient prediction (no audio dropouts). The chord tape fills as you play. Live Follow output is chord tones only. While Follow Me is on, Generate reads **Listening...** and does not run. **Drag MIDI** and **Drag Multi** export the chords on the tape, so you can drag a captured phrase straight to a track. Infinite pauses while Follow Me is on, so nothing generated is added to what you played. Switch back to Create to audition the tape with ornaments.
 
 Follow Me continues from the chords already on the tape, so switching from Create picks up where the progression left off. Click **Clear tape** to start a new phrase. Each chord is voice-led from the one before, so the Motion Rules and Spacing Rules apply while you play.
 
@@ -418,7 +427,7 @@ From Very Familiar to Balanced Predictability, Follow Me plays the most likely c
 
 When the note you play belongs to the key, Follow Me chooses a chord from the key or an applied chord such as V7/IV, not one borrowed from the parallel mode. In C major, a C or a G after G7 gets C major, not C minor. A note outside the key still gets a chord that contains it, so an E♭ in C major can bring C minor.
 
-**Which controls Follow Me uses** — Key, major/minor, Start Chord, AI model, Predictability, Richness, 7ths/9ths, and the voicing panel shape the chords you hear. Meter, Chord length, Ornaments, and Hold notes shape the tape when you switch back to Create to play or drag it. **Bars** and **Infinite** only set how much Create generates, so they are dimmed in Follow Me and come back when you select Create.
+**Which controls Follow Me uses** — Key, major/minor, Start Chord, AI model, Predictability, Richness, 7ths/9ths, and the voicing panel shape the chords you hear. Meter, Chord length, Ornaments, and Hold notes shape the tape when you drag it, or play it back in Create. **Bars** and **Infinite** only set how much Create generates, so they are dimmed in Follow Me and come back when you select Create.
 
 ![Follow Me](/images/ui-follow-me.png)
 

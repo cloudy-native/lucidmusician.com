@@ -23,6 +23,7 @@ _Follow Me, ensembles, and a smarter Harmonic Explorer_
 
 - Your license key would get forgotten between launches. Fixed.
 - A license check that got no answer would sit on "Validating..." forever. It now gives up after 30 seconds.
+- A new license key that was rejected could show as licensed the next time the plugin loaded. Fixed.
 - Playback on an empty track was sometimes muted by the host. Fixed.
 - Dragging MIDI to a track could make both the DAW and LucidHarmony play at once. Fixed.
 - In Infinite mode, a MIDI drag of a short tape added extra chords until it had 100. A drag now exports only what is on the tape. Fixed.
@@ -32,6 +33,9 @@ _Follow Me, ensembles, and a smarter Harmonic Explorer_
 - A longer chord could swallow the rest of the tape. Fixed.
 
 1.4.0 is available for **macOS** (Apple Silicon, macOS 13.3+), **Windows** (64-bit, Windows 10 or later), and **Linux** (64-bit). Formats are **AU** (macOS only), **VST3**, and **CLAP**. Intel Macs stay on 1.2.x.
+
+Known issues:
+- Follow Me only works when there's an instrument on the track. Fixed in the next release.
 
 ## 1.3.0: June 19, 2026
 

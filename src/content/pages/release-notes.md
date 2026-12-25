@@ -36,6 +36,7 @@ _Follow Me, ensembles, and a smarter Harmonic Explorer_
 
 Known issues:
 - Follow Me only works when there's an instrument on the track. Fixed in the next release.
+- Clicking a chord on the chord tape to hear it also switches you to the Harmonic Explorer tab. Fixed in the next release.
 
 ## 1.3.0: June 19, 2026
 

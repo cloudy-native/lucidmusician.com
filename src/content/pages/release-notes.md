@@ -31,6 +31,7 @@ _Follow Me, ensembles, and a smarter Harmonic Explorer_
 - Saving a project could keep a stale sequence. Fixed.
 - Tape highlights stuck around after deleting or replacing a chord. Fixed.
 - A longer chord could swallow the rest of the tape. Fixed.
+- With Windows display scaling above 100%, the CLAP window was cut off on the right and at the bottom. Fixed.
 
 1.4.0 is available for **macOS** (Apple Silicon, macOS 13.3+), **Windows** (64-bit, Windows 10 or later), and **Linux** (64-bit). Formats are **AU** (macOS only), **VST3**, and **CLAP**. Intel Macs stay on 1.2.x.
 

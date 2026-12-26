@@ -119,32 +119,31 @@ const quotes = copy.quotes;
                 <p class="section-num">02 · Watch</p>
                 <h2 class="section-title">Generate, play, drag MIDI</h2>
                 <p class="section-lede">
-                    Pads, bass, and windchimes at 60 BPM. Infinite mode. No
-                    keyboard, no hand editing.
+                    See where the harmony can go next, switch from choir to pad
+                    voicing, and let Infinite mode run. All in 48 seconds.
                 </p>
             </div>
             <div class="media-frame">
-                <lite-youtube
-                    videoid="zZXODsd1zlY"
-                    playlabel="Play: LucidHarmony Demo"
+                <video
+                    controls
+                    playsinline
+                    preload="none"
+                    width="1920"
+                    height="1080"
+                    poster="/video/lucidharmony-demo.jpg"
+                    src="/video/lucidharmony-demo.mp4"
+                    aria-label="LucidHarmony demo"
                 >
-                    <button
-                        type="button"
-                        class="lyt-playbtn"
-                        aria-label="Play: LucidHarmony Demo"
-                    >
-                        <span class="lyt-visually-hidden">Play</span>
-                    </button>
-                </lite-youtube>
+                </video>
             </div>
             <p class="media-links">
                 Also:{" "}
                 <a
-                    href="https://www.youtube.com/watch?v=sSWSHgycSkk"
+                    href="https://www.youtube.com/watch?v=zZXODsd1zlY"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    30 seconds
+                    two hours of ambient
                 </a>
                 {" · "}
                 <a
@@ -339,14 +338,6 @@ const quotes = copy.quotes;
         </figure>
     </dialog>
 
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/lite-youtube-embed@0.3.4/src/lite-yt-embed.min.css"
-    />
-    <script
-        is:inline
-        src="https://cdn.jsdelivr.net/npm/lite-youtube-embed@0.3.4/src/lite-yt-embed.min.js"
-    ></script>
     <script is:inline>
         (function () {
             var open = document.querySelector("[data-lightbox-open]");

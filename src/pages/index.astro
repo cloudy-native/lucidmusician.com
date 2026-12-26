@@ -119,39 +119,50 @@ const quotes = copy.quotes;
                 <p class="section-num">02 · Watch</p>
                 <h2 class="section-title">Generate, play, drag MIDI</h2>
                 <p class="section-lede">
-                    See where the harmony can go next, switch from choir to pad
-                    voicing, and let Infinite mode run. All in 48 seconds.
+                    See how it works in 48 seconds, then hear where it can take
+                    you.
                 </p>
             </div>
-            <div class="media-frame">
-                <video
-                    controls
-                    playsinline
-                    preload="none"
-                    width="1920"
-                    height="1080"
-                    poster="/video/lucidharmony-demo.jpg"
-                    src="/video/lucidharmony-demo.mp4"
-                    aria-label="LucidHarmony demo"
+            <div class="videos">
+                <a
+                    class="video-card"
+                    href="/video/lucidharmony-demo.mp4"
+                    data-video-open="demo"
+                    aria-label="Play the demo, 48 seconds"
                 >
-                </video>
+                    <span class="video-poster">
+                        <img src="/video/lucidharmony-demo.jpg" alt="" width="1280" height="720" loading="lazy" />
+                        <span class="video-play" aria-hidden="true"></span>
+                    </span>
+                    <span class="video-caption">
+                        <span class="title">The demo</span>
+                        <span class="line">48 seconds</span>
+                    </span>
+                </a>
+                <a
+                    class="video-card"
+                    href="https://www.youtube.com/watch?v=zZXODsd1zlY"
+                    data-video-open="ambient"
+                    aria-label="Play Space 1, two hours of ambient"
+                >
+                    <span class="video-poster">
+                        <img src="/video/space-1.jpg" alt="" width="1280" height="720" loading="lazy" />
+                        <span class="video-play" aria-hidden="true"></span>
+                    </span>
+                    <span class="video-caption">
+                        <span class="title">Space 1</span>
+                        <span class="line">Two hours of ambient</span>
+                    </span>
+                </a>
             </div>
             <p class="media-links">
                 Also:{" "}
-                <a
-                    href="https://www.youtube.com/watch?v=zZXODsd1zlY"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    two hours of ambient
-                </a>
-                {" · "}
                 <a
                     href="https://www.youtube.com/watch?v=HgQNWbGRb7M"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    five minutes
+                    LucidHarmony in five minutes
                 </a>
             </p>
         </section>
@@ -338,6 +349,68 @@ const quotes = copy.quotes;
         </figure>
     </dialog>
 
+    <dialog
+        class="lightbox"
+        data-video-dialog="demo"
+        aria-label="LucidHarmony demo"
+    >
+        <button type="button" class="lightbox-close" data-video-close>
+            Close
+        </button>
+        <div class="lightbox-video">
+            <video
+                controls
+                playsinline
+                preload="none"
+                src="/video/lucidharmony-demo.mp4"></video>
+        </div>
+    </dialog>
+    <dialog
+        class="lightbox"
+        data-video-dialog="ambient"
+        aria-label="Lucid Ambient Harmony: Space 1"
+    >
+        <button type="button" class="lightbox-close" data-video-close>
+            Close
+        </button>
+        <div class="lightbox-video">
+            <iframe
+                title="Lucid Ambient Harmony: Space 1"
+                data-src="https://www.youtube-nocookie.com/embed/zZXODsd1zlY?autoplay=1&rel=0"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen></iframe>
+        </div>
+    </dialog>
+
+    <script is:inline>
+        // Video cards are plain links; with JavaScript they open in a lightbox.
+        document.querySelectorAll("[data-video-open]").forEach(function (link) {
+            var dialog = document.querySelector(
+                '[data-video-dialog="' + link.dataset.videoOpen + '"]',
+            );
+            if (!dialog || typeof dialog.showModal !== "function") return;
+            var video = dialog.querySelector("video");
+            var frame = dialog.querySelector("iframe");
+            link.addEventListener("click", function (event) {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                dialog.showModal();
+                if (video) video.play().catch(function () {});
+                if (frame) frame.src = frame.dataset.src;
+            });
+            dialog.addEventListener("click", function (event) {
+                if (
+                    event.target === dialog ||
+                    event.target.closest("[data-video-close]")
+                )
+                    dialog.close();
+            });
+            dialog.addEventListener("close", function () {
+                if (video) video.pause();
+                if (frame) frame.removeAttribute("src");
+            });
+        });
+    </script>
     <script is:inline>
         (function () {
             var open = document.querySelector("[data-lightbox-open]");

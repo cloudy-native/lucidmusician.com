@@ -27,6 +27,7 @@ _Follow Me, ensembles, and a smarter Harmonic Explorer_
 - Playback on an empty track was sometimes muted by the host. Fixed.
 - Dragging MIDI to a track could make both the DAW and LucidHarmony play at once. Fixed.
 - In Infinite mode, a MIDI drag of a short tape added extra chords until it had 100. A drag now exports only what is on the tape. Fixed.
+- Some chords had the wrong color and tooltip on the tape and in the Harmonic Explorer: IV showed as tonic, vi as dominant, and iii as neither. They now show as predominant, tonic, and tonic. Create, Infinite, and Follow Me use the same labels to choose chords, so expect slightly different progressions. Fixed.
 - The start chord in minor keys came back wrong after reloading. Fixed.
 - Saving a project could keep a stale sequence. Fixed.
 - Tape highlights stuck around after deleting or replacing a chord. Fixed.

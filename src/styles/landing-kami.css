@@ -400,6 +400,96 @@ html.kami-landing .media-frame {
   overflow: hidden;
 }
 
+html.kami-landing .videos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+html.kami-landing .video-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+html.kami-landing .video-card:focus-visible {
+  outline: 2px solid var(--near-black);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+html.kami-landing .video-poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+html.kami-landing .video-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.kami-landing .video-play {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ivory);
+}
+
+html.kami-landing .video-play::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 13px;
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent var(--near-black);
+}
+
+html.kami-landing .video-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 2px 0;
+  font-family: var(--serif);
+}
+
+html.kami-landing .video-caption .title {
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--near-black);
+}
+
+html.kami-landing .video-caption .line {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--olive);
+}
+
+html.kami-landing .lightbox-video {
+  width: min(1120px, 100%, calc((100svh - 120px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+
+html.kami-landing .lightbox-video video,
+html.kami-landing .lightbox-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 html.kami-landing .media-note {
   font-family: var(--sans);
   font-size: 14px;
@@ -698,6 +788,10 @@ html.kami-landing .faq-tail {
 
   html.kami-landing .quotes,
   html.kami-landing .workflow {
+    grid-template-columns: 1fr;
+  }
+
+  html.kami-landing .videos {
     grid-template-columns: 1fr;
   }
 
